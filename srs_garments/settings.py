@@ -5,7 +5,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'replace-this-with-your-own-secret'
 DEBUG = True
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']  # Temporary, allows all hosts
+DEBUG = True
+ # Temporary, allows all hosts
+DEBUG = True
+
+# OR for temporary testing only (not secure for production):
+ALLOWED_HOSTS = ['*']
+
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -46,15 +53,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'srs_garments.wsgi.application'
 
-# --- MySQL Database ---
+# --- SQLite Database ---
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'srs_garments',
-        'USER': 'root',
-        'PASSWORD': '',   # if you set a password in XAMPP, put it here
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / "db.sqlite3",
     }
 }
 
